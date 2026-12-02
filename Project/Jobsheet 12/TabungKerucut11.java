@@ -1,0 +1,54 @@
+import java.util.Scanner;
+
+public class TabungKerucut11 {
+
+    public static double luasLingkaran(double r) {
+        return Math.PI * r * r;
+    }
+
+    public static double volumeTabung(double r, double t) {
+        return luasLingkaran(r) * t;
+    }
+
+    public static double luasPermukaanTabung(double r, double t) {
+        return 2 * luasLingkaran(r) + 2 * Math.PI * r * t;
+    }
+
+    public static double volumeKerucut(double r, double t) {
+        return volumeTabung(r, t) / 3.0;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int pilihan;
+
+        do {
+            System.out.println("\n===== MENU PERHITUNGAN BANGUN RUANG =====");
+            System.out.println("1. Hitung Volume Tabung");
+            System.out.println("2. Hitung Luas Permukaan Tabung");
+            System.out.println("3. Hitung Volume Kerucut");
+            System.out.println("0. Keluar");
+            System.out.print("Pilih menu: ");
+            pilihan = sc.nextInt();
+
+            if (pilihan >= 1 && pilihan <= 3) {
+                System.out.print("Masukkan jari-jari (r): ");
+                double r = sc.nextDouble();
+                System.out.print("Masukkan tinggi (t)   : ");
+                double t = sc.nextDouble();
+
+                if (pilihan == 1) {
+                    System.out.printf("Volume Tabung: %.2f\n", volumeTabung(r, t));
+                } else if (pilihan == 2) {
+                    System.out.printf("Luas Permukaan Tabung: %.2f\n", luasPermukaanTabung(r, t));
+                } else if (pilihan == 3) {
+                    System.out.printf("Volume Kerucut: %.2f\n", volumeKerucut(r, t));
+                }
+            } else if (pilihan != 0) {
+                System.out.println("Pilihan tidak valid!");
+            }
+        } while (pilihan != 0);
+
+        sc.close();
+    }
+}
